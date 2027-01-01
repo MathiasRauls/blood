@@ -1,0 +1,11 @@
+namespace fahr
+
+pub fn fahrenheit(cel: i16) -> i16 { (cel * 9 / 5) + 32 }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${fahrenheit(100)}\n")?
+    std.sys.Stdio.write_out("${fahrenheit(-40)}\n")?
+}
+
+test "fahrenheit1" { assert fahrenheit(100) == 212i16 }
+test "fahrenheit2" { assert fahrenheit(-40) == -40i16 }

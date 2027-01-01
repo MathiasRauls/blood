@@ -1,0 +1,41 @@
+namespace cmd
+
+@derive(Eq, Show)
+pub enum Command {
+    Add { item: str }
+    List
+    Unknown
+}
+
+pub fn Command.from_line(t: str) -> Command {
+    let p: Vec<str> = if t.len() > 0 { t.splitn(" ", 2) } else { [] }
+    let case: Option<str> = (try p.get(0)).ok()
+    let i: Option<str> = (try p.get(1)).ok()
+    match case ?? "" {
+        "add" => if i is .Some(i) { .Add(i) } else { return .Unknown }
+        "list" => return .List
+        _ => return .Unknown
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("'add milk': ${Command.from_line("add milk")}\n")?
+    std.sys.Stdio.write_out("'add 12 eggs': ${Command.from_line("add 12 eggs")}\n")?
+    std.sys.Stdio.write_out("'list': ${Command.from_line("list")}\n")?
+}
+
+test "reads add commands" {
+    assert Command.from_line("add milk") == .Add("milk")
+    assert Command.from_line("add 12 eggs") == .Add("12 eggs")
+    assert Command.from_line("add list") == .Add("list")
+    assert Command.from_line("add add") == .Add("add")
+}
+
+test "reads the list command" {
+    assert Command.from_line("list") == .List
+}
+
+test "anything else is unknown" {
+    let lines: Vec<str> = ["", "hop", "remove milk", "address book", "listing", "please add milk"]
+    for line in lines { assert Command.from_line(line) == .Unknown }
+}

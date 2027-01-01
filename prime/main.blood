@@ -1,0 +1,49 @@
+namespace prime
+
+// Rule: A whole number n greater than
+// 1 is prime if NO whole number from 2
+// up to √n divides it evenly.
+
+const nums: Vec<u64> = [
+    8546, 4023, 1036, 1731, 1723, 3544, 8728, 8800, 9457, 582,
+    7193, 348, 2911, 83, 6882, 945, 9855, 9230, 4616, 9629,
+    7752, 9691, 5933, 4639, 4235, 5776, 2295, 5493, 2693, 2532,
+    1178, 192, 5651, 7037, 3638, 3543, 2754, 3863, 6783, 3851,
+    3989, 5337, 4024, 9728, 982, 6810, 677, 4404, 404, 2858,
+    1619, 8491, 2082, 9758, 5989, 3740, 131, 5253, 1133, 4007,
+]
+const primes: Vec<u64> = [
+    1723, 7193, 83, 9629, 4639, 2693, 5651, 3863, 3851, 3989,
+    677, 1619, 131, 4007,
+]
+
+
+pub fn filter_multiples(values: Vec<u64>, multiples: Vec<u64>) -> Vec<u64> {
+    let result: Vec<u64> = []
+    for v in values {
+        if !(multiples.any { m => v % m == 0 }) { result.push(v) }
+    }
+    result
+}
+
+pub fn is_prime(n: u64) -> bool {
+    if n <= 1 { return false }
+    let values: Vec<u64> = [v for v in 2..=n]
+    let divisors: Vec<u64> = [d for d in 2..n if d * d <= n]
+    filter_multiples(values, divisors).contains(n)
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    for n in nums {
+        std.sys.Stdio.write_out("$n is prime: ${is_prime(n)}\n")?
+    }
+    let found = [n for n in nums if is_prime(n)]
+    std.sys.Stdio.write_out("All correct: ${found == primes}\n")?
+    std.sys.Stdio.write_out("Found ${found.len()} of ${primes.len()} primes:\n")?
+    std.sys.Stdio.write_out("Found: ${found}\n")?
+    std.sys.Stdio.write_out("Primes: ${primes}\n")?
+}
+
+test "is_prime on random numbers" {
+    assert [n for n in nums if is_prime(n)] == primes
+}
